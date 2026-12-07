@@ -42,9 +42,9 @@ export async function submitConsultationAction(
     };
   }
 
-  const gmailUser = process.env.GMAIL_USER;
-  const gmailPass = process.env.GMAIL_APP_PASSWORD;
-  const receiverEmail = process.env.CONTACT_RECEIVER_EMAIL || gmailUser;
+  const gmailUser = process.env.GMAIL_USER?.trim() || '';
+  const gmailPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '') || '';
+  const receiverEmail = process.env.CONTACT_RECEIVER_EMAIL?.trim() || gmailUser;
 
   if (!gmailUser || !gmailPass) {
     console.error(
